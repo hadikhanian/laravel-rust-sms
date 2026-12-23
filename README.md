@@ -1,5 +1,13 @@
 # laravel-rust-sms
 
+**English** · [فارسی](https://github.com/hadikhanian/laravel-rust-sms/blob/main/README.fa.md)
+
+[![CI](https://github.com/hadikhanian/laravel-rust-sms/actions/workflows/ci.yml/badge.svg)](https://github.com/hadikhanian/laravel-rust-sms/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/laravel-rust-sms.svg)](https://crates.io/crates/laravel-rust-sms)
+[![docs.rs](https://docs.rs/laravel-rust-sms/badge.svg)](https://docs.rs/laravel-rust-sms)
+[![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
+[![MSRV](https://img.shields.io/badge/MSRV-1.99-blue.svg)](https://github.com/hadikhanian/laravel-rust-sms/blob/main/Cargo.toml)
+
 Text messages, voice codes, and one-time passwords for Laravel for Rust applications: one small API over the Iranian gateways, with the message length, the number formats, and the one-time code rules handled in one place.
 
 ```rust

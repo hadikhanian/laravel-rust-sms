@@ -1,5 +1,13 @@
 # laravel-rust-sms
 
+[English](https://github.com/hadikhanian/laravel-rust-sms/blob/main/README.md) · **فارسی**
+
+[![CI](https://github.com/hadikhanian/laravel-rust-sms/actions/workflows/ci.yml/badge.svg)](https://github.com/hadikhanian/laravel-rust-sms/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/laravel-rust-sms.svg)](https://crates.io/crates/laravel-rust-sms)
+[![docs.rs](https://docs.rs/laravel-rust-sms/badge.svg)](https://docs.rs/laravel-rust-sms)
+[![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#مجوز)
+[![MSRV](https://img.shields.io/badge/MSRV-1.99-blue.svg)](https://github.com/hadikhanian/laravel-rust-sms/blob/main/Cargo.toml)
+
 پیامک، کد صوتی و رمز یک‌بارمصرف برای اپلیکیشن‌های Laravel for Rust: یک API کوچک روی درگاه‌های ایرانی، با طول پیام، فرمت شماره و قواعد رمز یک‌بارمصرف در یک جا.
 
 ```rust

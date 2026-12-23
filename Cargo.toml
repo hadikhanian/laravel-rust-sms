@@ -3,12 +3,13 @@ members = []
 
 [package]
 name = "laravel-rust-sms"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT OR Apache-2.0"
 description = "SMS, voice OTP and messenger delivery for Laravel for Rust applications: gateway drivers for Iranian providers, message length checks, and one-time password verification"
 repository = "https://github.com/hadikhanian/laravel-rust-sms"
+homepage = "https://github.com/hadikhanian/laravel-rust-sms"
 documentation = "https://docs.rs/laravel-rust-sms"
 readme = "README.md"
 keywords = ["laravel", "rust", "sms", "otp", "provider"]

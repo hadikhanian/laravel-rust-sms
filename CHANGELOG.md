@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-12-23
+
+- The README opens with the language switch and the CI, crates.io, docs, license, and MSRV
+  badges, the way the other packages in this family do.
+- The crate declares the repository as its homepage, so crates.io links to it.
+
 ## 0.1.0 — 2026-12-23
 
 - One API over eight Iranian gateways and Bale: sms.ir, Kavenegar, Melipayamak, Payam Resan,
