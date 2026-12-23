@@ -1,0 +1,17 @@
+# Changelog
+
+## 0.1.0 — 2026-12-23
+
+- One API over eight Iranian gateways and Bale: sms.ir, Kavenegar, Melipayamak, Payam Resan,
+  RayganSMS, NikSMS, WebOne, and Bale's Safir.
+- One message, one text to many, a text for each recipient, provider templates, voice codes, a
+  gateway's secure code message, credit, and delivery state, each driver answering unsupported
+  where its provider has no such capability.
+- Numbers normalized from every spelling people type, in Persian and Arabic-Indic digits, and
+  masked wherever they reach a log or an error.
+- Message length measured in GSM 7-bit and UCS-2, and refused before a provider bills for it.
+- One-time codes hashed with bcrypt, counted before the hash check, spent once, bound to a user
+  or session, and limited per number and address.
+- `send` and `send_background`, the second waiting for the transaction to commit.
+- Notification channels `laravel_sms::sms` and `laravel_sms::bale`.
+- A per-application `fake` recorder with `assert_sent`, `assert_nothing_sent`, and `last_otp`.

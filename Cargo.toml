@@ -1,0 +1,43 @@
+[workspace]
+members = []
+
+[package]
+name = "laravel-rust-sms"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+description = "SMS, voice OTP and messenger delivery for Laravel for Rust applications: gateway drivers for Iranian providers, message length checks, and one-time password verification"
+repository = "https://github.com/hadikhanian/laravel-rust-sms"
+documentation = "https://docs.rs/laravel-rust-sms"
+readme = "README.md"
+keywords = ["laravel", "rust", "sms", "otp", "provider"]
+categories = ["web-programming"]
+include = ["src/**", "database/**", "tests/**", "Cargo.toml", "README.md", "README.fa.md", "LICENSE-*"]
+
+[lib]
+name = "laravel_sms"
+path = "src/lib.rs"
+
+[features]
+default = []
+database = ["laravel-rust/database"]
+database-postgres = ["database", "laravel-rust/database-postgres"]
+database-sqlite = ["database", "laravel-rust/database-sqlite"]
+database-mysql = ["database", "laravel-rust/database-mysql"]
+
+[dependencies]
+laravel-rust = { version = "0.5", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+getrandom = "0.4"
+sha2 = "0.11"
+subtle = "2.6"
+
+[dev-dependencies]
+laravel-rust = { version = "0.5", default-features = false, features = ["database-sqlite"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[package.metadata.docs.rs]
+features = ["database-sqlite"]
