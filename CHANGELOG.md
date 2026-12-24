@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2 — 2026-12-24
+
+- The READMEs are rewritten. Each lists the gateways with its provider's name and a link to its
+  technical documentation, states that the drivers follow the documentation as published up to
+  December 2026, and carries the keywords a reader searches for.
+- The Persian README carries the full configuration table and a testing section, where it
+  pointed to the English one before.
+
 ## 0.1.1 — 2026-12-23
 
 - The README opens with the language switch and the CI, crates.io, docs, license, and MSRV
