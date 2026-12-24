@@ -158,10 +158,10 @@ impl fmt::Display for Recipient {
     }
 }
 
-impl TryFrom<&str> for Recipient {
-    type Error = Error;
+impl std::str::FromStr for Recipient {
+    type Err = Error;
 
-    fn try_from(input: &str) -> Result<Self> {
+    fn from_str(input: &str) -> Result<Self> {
         Self::parse(input)
     }
 }
