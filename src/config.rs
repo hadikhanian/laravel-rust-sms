@@ -5,7 +5,7 @@ use std::fmt;
 use laravel::config::Section;
 
 /// The gateways this crate ships a driver for.
-pub const GATEWAYS: [&str; 9] = [
+pub const GATEWAYS: [&str; 10] = [
     "log",
     "smsir",
     "kavenegar",
@@ -14,6 +14,7 @@ pub const GATEWAYS: [&str; 9] = [
     "raygan",
     "niksms",
     "webone",
+    "farazsms",
     "bale",
 ];
 
@@ -100,6 +101,13 @@ pub struct Settings {
     /// The WebOne line a send goes out from.
     #[env("SMS_WEBONE_SENDER")]
     pub webone_sender: Option<String>,
+
+    /// The Faraz SMS key, which travels in the `Api-Key` header.
+    #[env("SMS_FARAZSMS_KEY")]
+    pub farazsms_key: Option<String>,
+    /// The Faraz SMS line a send goes out from.
+    #[env("SMS_FARAZSMS_LINE")]
+    pub farazsms_line: Option<String>,
 
     /// The Bale Safir access key.
     #[env("BALE_KEY")]
@@ -245,6 +253,10 @@ impl fmt::Debug for Settings {
             .field("raygan", &set(self.raygan_user.as_deref()))
             .field("niksms", &set(self.niksms_user.as_deref()))
             .field("webone", &set(self.webone_key.as_deref()))
+            .field(
+                "farazsms",
+                &configured(self.farazsms_key.as_deref(), self.farazsms_line.as_deref()),
+            )
             .field("bale", &set(self.bale_key.as_deref()))
             .field("otp_gateway", &self.otp_gateway)
             .field("otp_template", &self.otp_template)
@@ -366,6 +378,7 @@ mod tests {
             ("SMS_RAYGAN_PASS", "SECRET-RAYGAN"),
             ("SMS_NIKSMS_PASS", "SECRET-NIK"),
             ("SMS_WEBONE_KEY", "SECRET-WEBONE"),
+            ("SMS_FARAZSMS_KEY", "SECRET-FARAZSMS"),
             ("BALE_KEY", "SECRET-BALE"),
         ]);
         let printed = format!("{settings:?}");
@@ -378,6 +391,7 @@ mod tests {
             "SECRET-RAYGAN",
             "SECRET-NIK",
             "SECRET-WEBONE",
+            "SECRET-FARAZSMS",
             "SECRET-BALE",
         ] {
             assert!(!printed.contains(secret), "{secret} leaked: {printed}");

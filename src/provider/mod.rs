@@ -1,6 +1,7 @@
 //! The package's gateway drivers and the provider that registers them.
 
 pub mod bale;
+pub mod farazsms;
 pub mod kavenegar;
 pub mod log;
 pub mod melipayamak;
@@ -51,6 +52,7 @@ pub fn driver(name: &str, settings: &Settings) -> Result<Box<dyn Driver>> {
         "raygan" => Box::new(raygan::Raygan::from_settings(settings)?),
         "niksms" => Box::new(niksms::NikSms::from_settings(settings)?),
         "webone" => Box::new(webone::WebOne::from_settings(settings)?),
+        "farazsms" => Box::new(farazsms::FarazSms::from_settings(settings)?),
         "bale" => Box::new(bale::Bale::from_settings(settings)?),
         other => {
             return Err(Error::Config(format!(

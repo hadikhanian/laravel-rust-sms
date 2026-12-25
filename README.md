@@ -23,6 +23,7 @@ Each driver is built from its provider's own technical documentation, as publish
 - **[RayganSMS](https://raygansms.com/webservice/)** — one message and bulk.
 - **[NikSMS](https://niksms.com/fa/api-sms)** — one message.
 - **[WebOne](https://api.payamakapi.ir/swagger/index.html)** — one message, bulk (100), peer-to-peer (500), single-parameter patterns, secure code messages, and credit.
+- **[Faraz SMS](https://docs.farazsms.com)** — one message, bulk, peer-to-peer, patterns with named attributes, credit, and delivery state.
 - **[Bale Safir](https://docs.bale.ai/safir)** — messages inside the Bale messenger, secure code messages, and templates. This isn't SMS: the recipient needs a Bale account.
 
 A capability a provider doesn't offer, or one its documentation doesn't describe, answers with `Error::Unsupported`: before any request, and before any credit is spent.
@@ -187,6 +188,7 @@ Every way of writing a number reads the same: `09121234567`, `+989121234567`, `0
 | `SMS_RAYGAN_USER`, `SMS_RAYGAN_PASS`, `SMS_RAYGAN_SENDER` | — | RayganSMS |
 | `SMS_NIKSMS_USER`, `SMS_NIKSMS_PASS`, `SMS_NIKSMS_SENDER` | — | NikSMS |
 | `SMS_WEBONE_KEY`, `SMS_WEBONE_SENDER` | — | WebOne |
+| `SMS_FARAZSMS_KEY`, `SMS_FARAZSMS_LINE` | — | Faraz SMS |
 | `BALE_KEY`, `BALE_BOT_ID` | — | Bale |
 | `SMS_OTP_GATEWAY` | the default gateway | The gateway one-time codes go through |
 | `SMS_OTP_TEMPLATE` | — | The template codes use |

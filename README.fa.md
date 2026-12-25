@@ -23,6 +23,7 @@
 - **[رایگان اس‌ام‌اس (RayganSMS)](https://raygansms.com/webservice/)** — تکی و انبوه.
 - **[نیک اس‌ام‌اس (NikSMS)](https://niksms.com/fa/api-sms)** — تکی.
 - **[وب‌وان (WebOne)](https://api.payamakapi.ir/swagger/index.html)** — تکی، انبوه (۱۰۰)، نظیر‌به‌نظیر (۵۰۰)، پترن تک‌پارامتری، پیام امن کد و مانده اعتبار.
+- **[فراز اس‌ام‌اس (Faraz SMS)](https://docs.farazsms.com)** — تکی، انبوه، نظیر‌به‌نظیر، پترن با پارامترهای نام‌دار، مانده اعتبار و وضعیت تحویل.
 - **[بله، پیام‌رسان صفیر (Bale Safir)](https://docs.bale.ai/safir)** — پیام در پیام‌رسان بله، پیام امن کد و قالب. پیامک نیست؛ گیرنده باید حساب بله داشته باشد.
 
 قابلیتی که یک سرویس‌دهنده ندارد یا قراردادش در مستنداتش نیامده، با خطای `Error::Unsupported` برمی‌گردد؛ پیش از هر درخواست و پیش از هر هزینه‌ای.
@@ -143,6 +144,7 @@ otp::verify("09121234567", "login", "482913").await?;
 | `SMS_RAYGAN_USER`، `SMS_RAYGAN_PASS`، `SMS_RAYGAN_SENDER` | — | رایگان اس‌ام‌اس |
 | `SMS_NIKSMS_USER`، `SMS_NIKSMS_PASS`، `SMS_NIKSMS_SENDER` | — | نیک اس‌ام‌اس |
 | `SMS_WEBONE_KEY`، `SMS_WEBONE_SENDER` | — | وب‌وان |
+| `SMS_FARAZSMS_KEY`، `SMS_FARAZSMS_LINE` | — | فراز اس‌ام‌اس |
 | `BALE_KEY`، `BALE_BOT_ID` | — | بله |
 | `SMS_OTP_GATEWAY` | درگاه پیش‌فرض | درگاه رمز یک‌بارمصرف |
 | `SMS_OTP_TEMPLATE` | — | قالب رمز |

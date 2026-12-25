@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Faraz SMS is a gateway: one message, bulk, peer-to-peer, patterns with named attributes, credit,
+  and delivery state. The key travels in the `Api-Key` header.
+
 ## 0.1.2 — 2026-12-24
 
 - The READMEs are rewritten. Each lists the gateways with its provider's name and a link to its
