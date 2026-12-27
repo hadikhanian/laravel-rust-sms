@@ -215,7 +215,7 @@ laravel::Application::configure().with_config(|config, env| {
 
 ## Compatibility
 
-Built for `laravel-rust` 0.5, with Rust 1.99 and edition 2024. The framework's own text message channel is closed to new providers, so this package is a gateway layer of its own.
+Built for `laravel-rust`, with Rust 1.99 and edition 2024. The framework's own text message channel is closed to new providers, so this package is a gateway layer of its own.
 
 ## License
 

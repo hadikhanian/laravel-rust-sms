@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-27
+
+- The package builds against `laravel-rust` 0.7, including the HTTP client's HTTP/2 support.
+- A notification channel's permanent delivery failure returns `laravel::queue::Refused`, so a
+  queued delivery fails at once instead of spending its retries on a refusal that won't change.
+- `Recipient` parses through `FromStr`, so `"09121234567".parse::<Recipient>()` reads a number
+  the same way `Recipient::parse` does.
+
 ## 0.1.2 — 2026-12-24
 
 - The READMEs are rewritten. Each lists the gateways with its provider's name and a link to its

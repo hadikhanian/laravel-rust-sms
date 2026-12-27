@@ -215,7 +215,7 @@ let code = fake.last_otp();
 
 ## سازگاری
 
-ساخته‌شده برای `laravel-rust` 0.5، با Rust 1.99 و edition 2024.
+ساخته‌شده برای `laravel-rust`، با Rust 1.99 و edition 2024.
 
 ## مجوز
 

@@ -116,9 +116,13 @@ impl Message {
             message = message.from(from);
         }
 
-        message.send().await?;
-
-        Ok(())
+        match message.send().await {
+            Ok(_) => Ok(()),
+            Err(error) if error.is_permanent() => {
+                Err(laravel::queue::Refused::new(error.to_string()).into())
+            }
+            Err(error) => Err(error.into()),
+        }
     }
 }
 
@@ -161,6 +165,9 @@ impl BaleGateway {
 
 #[cfg(test)]
 mod tests {
+    use laravel::http::client;
+    use serde_json::json;
+
     use super::*;
     use crate::provider::testing::with_env;
 
@@ -208,5 +215,172 @@ mod tests {
         let json = serde_json::to_string(&message).unwrap();
 
         assert_eq!(serde_json::from_str::<Message>(&json).unwrap(), message);
+    }
+
+    #[tokio::test]
+    async fn a_permanent_provider_refusal_is_refused_and_carries_no_secrets() {
+        with_env(
+            vec![("BALE_KEY", "SECRET"), ("BALE_BOT_ID", "12345")],
+            || async {
+                let _http = client::fake().with(
+                    "safir.bale.ai/*",
+                    client::response().status(200).json(json!({
+                        "message_id": null,
+                        "error_data": [{
+                            "phone_number": "989121234567",
+                            "code": 17,
+                            "description": "the recipient has no Bale account"
+                        }]
+                    })),
+                );
+                let to = Recipient::parse("09121234567").unwrap();
+
+                let error =
+                    <BaleGateway as laravel::notification::Channel>::send(to, Message::text("hi"))
+                        .await
+                        .unwrap_err();
+
+                assert!(error.is::<laravel::queue::Refused>(), "{error}");
+                assert!(!error.to_string().contains("SECRET"), "{error}");
+                assert!(!error.to_string().contains("09121234567"), "{error}");
+                assert!(!error.to_string().contains("989121234567"), "{error}");
+            },
+        )
+        .await;
+
+        with_env(
+            vec![
+                ("SMS_GATEWAY", "kavenegar"),
+                ("SMS_KAVENEGAR_KEY", "SECRET"),
+            ],
+            || async {
+                let _http = client::fake().with(
+                    "api.kavenegar.com/*",
+                    client::response().status(403).body("forbidden"),
+                );
+                let to = Recipient::parse("09121234567").unwrap();
+
+                let error =
+                    <SmsGateway as laravel::notification::Channel>::send(to, Message::text("hi"))
+                        .await
+                        .unwrap_err();
+
+                assert!(error.is::<laravel::queue::Refused>(), "{error}");
+                assert!(!error.to_string().contains("SECRET"), "{error}");
+                assert!(!error.to_string().contains("09121234567"), "{error}");
+            },
+        )
+        .await;
+    }
+
+    #[tokio::test]
+    async fn a_message_no_gateway_will_send_is_refused() {
+        with_env(vec![("SMS_GATEWAY", "kavenegar")], || async {
+            let to = Recipient::parse("09121234567").unwrap();
+
+            let error =
+                <SmsGateway as laravel::notification::Channel>::send(to, Message::text("hi"))
+                    .await
+                    .unwrap_err();
+
+            assert!(error.is::<laravel::queue::Refused>(), "{error}");
+        })
+        .await;
+
+        with_env(
+            vec![
+                ("SMS_GATEWAY", "kavenegar"),
+                ("SMS_KAVENEGAR_KEY", "SECRET"),
+            ],
+            || async {
+                let to = Recipient::parse("09121234567").unwrap();
+
+                let error = <SmsGateway as laravel::notification::Channel>::send(
+                    to,
+                    Message::text("س".repeat(2_000)),
+                )
+                .await
+                .unwrap_err();
+
+                assert!(error.is::<laravel::queue::Refused>(), "{error}");
+                assert!(!error.to_string().contains("SECRET"), "{error}");
+            },
+        )
+        .await;
+
+        with_env(
+            vec![
+                ("SMS_GATEWAY", "raygan"),
+                ("SMS_RAYGAN_USER", "SECRET"),
+                ("SMS_RAYGAN_PASS", "SECRET"),
+                ("SMS_RAYGAN_SENDER", "1000"),
+            ],
+            || async {
+                let to = Recipient::parse("09121234567").unwrap();
+
+                let error = <SmsGateway as laravel::notification::Channel>::send(
+                    to,
+                    Message::text("").template("otp"),
+                )
+                .await
+                .unwrap_err();
+
+                assert!(error.is::<laravel::queue::Refused>(), "{error}");
+                assert!(!error.to_string().contains("SECRET"), "{error}");
+            },
+        )
+        .await;
+    }
+
+    #[tokio::test]
+    async fn a_transient_provider_failure_is_not_refused() {
+        with_env(
+            vec![
+                ("SMS_GATEWAY", "kavenegar"),
+                ("SMS_KAVENEGAR_KEY", "SECRET"),
+            ],
+            || async {
+                let _http = client::fake().with(
+                    "api.kavenegar.com/*",
+                    client::response().status(200).json(json!({
+                        "return": {"status": 500, "message": "busy"},
+                        "entries": []
+                    })),
+                );
+                let to = Recipient::parse("09121234567").unwrap();
+
+                let error =
+                    <SmsGateway as laravel::notification::Channel>::send(to, Message::text("hi"))
+                        .await
+                        .unwrap_err();
+
+                assert!(!error.is::<laravel::queue::Refused>(), "{error}");
+                assert!(error.is::<crate::Error>(), "{error}");
+            },
+        )
+        .await;
+
+        with_env(
+            vec![
+                ("SMS_GATEWAY", "kavenegar"),
+                ("SMS_KAVENEGAR_KEY", "SECRET"),
+            ],
+            || async {
+                let _http = client::fake().with(
+                    "api.kavenegar.com/*",
+                    client::response().status(503).body("busy"),
+                );
+                let to = Recipient::parse("09121234567").unwrap();
+
+                let error =
+                    <SmsGateway as laravel::notification::Channel>::send(to, Message::text("hi"))
+                        .await
+                        .unwrap_err();
+
+                assert!(!error.is::<laravel::queue::Refused>(), "{error}");
+                assert!(error.is::<crate::Error>(), "{error}");
+            },
+        )
+        .await;
     }
 }
